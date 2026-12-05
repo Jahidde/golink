@@ -67,6 +67,9 @@
             navigator.clipboard.writeText(copyText.value);
             alert('লিংক কপি হয়েছে!');
         }
+
+        const finalLink = `${baseUrl}go.html?code=${encodeURIComponent(code)}&to=${encodedUrl}`;
+        
     </script>
 </body>
 </html>
