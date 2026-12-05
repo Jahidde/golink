@@ -1,38 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Redirecting...</title>
-    <script>
-        (function() {
-            const params = new URLSearchParams(window.location.search);
-            const targetUrl = params.get('to');
-            const code = params.get('code');
-
-            if (targetUrl) {
-                try {
-                    const parsed = new URL(targetUrl);
-                    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-                        // ব্রাউজার হিস্ট্রি ক্লিন রেখে সরাসরি রিডাইরেক্ট
-                        window.location.replace(parsed.href);
-                        return;
-                    }
-                } catch (e) {
-                    console.error("Invalid URL");
-                }
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<script>
+(function() {
+    var params = new URLSearchParams(window.location.search);
+    var to = params.get("to");
+    if (to) {
+        try {
+            var url = new URL(to);
+            if (url.protocol === "http:" || url.protocol === "https:") {
+                window.location.replace(url.href);
+                return;
             }
-            document.addEventListener("DOMContentLoaded", function() {
-                document.getElementById("msg").innerText = "Invalid or missing destination link.";
-            });
-        })();
-    </script>
-    <style>
-        body { font-family: system-ui, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f9fafb; color: #374151; }
-    </style>
+        } catch (e) {}
+    }
+})();
+</script>
 </head>
-<body>
-    <p id="msg">Redirecting, please wait...</p>
-</body>
+<body></body>
 </html>
